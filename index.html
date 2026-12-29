@@ -363,7 +363,7 @@ const mny=n=>(n<0?'−':'')+usd(Math.abs(n));
 const NOPAY=FC10.map((_,i)=>FC10[i][2]-sum(FC10.slice(1,i+1),y=>y[3])),NPY=FC10[NOPAY.findIndex(v=>v<0)][0];
 
 // What each contract's own report says about grants, loans, claims
-const OC={fed:'Federal grant or disaster aid',sta:'State, county or regional money',loan:'Loan to repay',ins:'Insurance claim',win:'Hired to win or collect it',none:'No outside money named',nc:'Not checked yet'};
+const OC={fed:'Federal grant or disaster aid',sta:'State, county or regional money',loan:'Loan or bond to repay',ins:'Insurance claim',oth:'Gift or private grant',win:'Hired to win or collect it',none:'No outside money named'};
 const OM={C004:['sta','Two regional grants cover most of this bike project.'],C092:['sta','Two regional grants pay $903,664 of this project.'],C093:['sta','Two regional grants pay $903,664 of this project.'],
 C017:['sta','San Mateo County pays $34,057 of the $136,228.'],C120:['sta','San Mateo County pays $43,980 of the $175,918.'],
 C018:['fed','The city planned to ask for federal hazard money. The report said federal buying rules might block it.'],
@@ -380,10 +380,71 @@ C083:['loan','Construction is meant to use a federal loan that was not signed as
 C088:['ins','The repair followed a fire. The city expected insurance to cover about 70%.'],C156:['ins','The city is asking its insurer, the state and FEMA to pay. The insurer approved the full scope of work.'],
 C028:['win','This firm was paid to help the city apply for grants.'],C038:['win','This firm is paid to help the city apply for grants.'],C104:['win','This firm helps the city collect disaster money from FEMA and the state.'],C151:['win','This firm helps the city get and manage a federal sewer loan. The work stops if the loan is not signed.'],
 C399:['sta','The report expected the state to pay 75% of this repair and insurance 17%.'],C389:['sta','The report expected the state to pay 75% of this repair and insurance 17%.']};
-// Staff reports from before July 2023 have not been read for grants and loans yet
-const CHK=d=>d.d>='2023-07',omc=d=>OM[d.i]?.[0]||(CHK(d)?'none':'nc'),OMK=K.filter(k=>OM[k.i]);
+// Contracts from July 2016 to June 2023, from g16.py
+for(const[k,ids,t]of[['sta','C442','A county grant for library planning is part of the $629,000 set aside.'],
+['sta','C380','The county library agency pays half of the concept design, up to $50,000.'],
+['sta','C432','San Mateo County pays $33,373.50 of the $133,494.'],
+['sta','C244','San Mateo County pays $9,198.66 of the $36,794.63 yearly cost.'],
+['sta','C428 C429 C430','State disaster money and insurance were to repay this $527,196 project.'],
+['sta','C412','The State Coastal Conservancy pays the full cost.'],
+['sta','C381','The State Coastal Conservancy agreed to pay the $7,650 increase.'],
+['sta','C406','A Coastal Commission grant covers the full $185,000.'],
+['sta','C395 C396','The report expected the state to pay 75% of this repair and insurance about 15%.'],
+['sta','C386','The county Transportation Authority pays the full cost. It set aside $450,000.'],
+['sta','C370','State disaster money and insurance were to repay this.'],
+['sta','C368','A $55,000 regional grant pays part, matched by $55,000 from the city.'],
+['sta','C367 C334','A $610,000 county Measure A grant pays for most of this $680,000 study.'],
+['sta','C330','A county Measure K grant pays up to $250,000 of the $254,542 project.'],
+['sta','C315','A $157,600 county grant pays about half of the $297,638.40 project.'],
+['sta','C304 C305','State disaster money was to repay $468,003 of the $723,104 project.'],
+['sta','C252 C253','State disaster money was to repay $40,629.75 of the added cost.'],
+['sta','C167','A state disaster grant covers $508,632.75 of the $777,877 project.'],
+['sta','C300','A $1.5M state grant pays the full $1,497,809.'],
+['sta','C266','The state grant behind the first contract pays for this work too.'],
+['sta','C191','The $1.5M state grant covered part of this step. The city added $1,000,000 of its own money to the project.'],
+['sta','C226','A county Measure W grant pays $2,700,000, and the city adds $300,000.'],
+['sta','C209','A $40,000 Caltrans grant pays half.'],
+['sta','C198','Two state planning grants give $83,449 toward the housing plan this work supports.'],
+['sta','C193','A $500,000 State Parks grant was to pay for this inspection.'],
+['sta','C181','Two regional grants pay $903,664 of this project.'],
+['sta','C168','A $900,000 county Measure M grant covers this design work.'],
+['fed','C420 C421','A $1,000,000 federal grant pays part of the $3,875,000 project. The city borrowed another $1,500,000 for it.'],
+['fed','C397','Federal hazard money pays for the whole $993,750 project, which includes buying 532 Esplanade.'],
+['fed','C394','FEMA was to repay $40,500 and the state $10,125 of the $54,000.'],
+['fed','C376 C377 C378','FEMA and the state were to repay $1,788,906.80 of the $1,908,167.25 project.'],
+['fed','C360','Federal hazard money pays $409,230 of the $682,050 design budget.'],
+['fed','C352 C353','A $671,000 One Bay Area Grant pays part of this paving.'],
+['fed','C337 C338','A $400,000 federal grant pays part of the $930,434 project.'],
+['fed','C301 C302','A $250,933 federal grant pays most of the $290,933 project.'],
+['fed','C272','Federal hazard money was to repay $331,379.07 of this $377,300 step.'],
+['fed','C230 C231','A $249,200 federal safety grant pays part of the $406,714 project.'],
+['fed','C234','The first $50,000 came from federal COVID-19 recovery money.'],
+['fed','C176','It uses $179,590 set aside for a job that federal COVID-19 recovery money was to pay for.'],
+['fed','C169','About $62,000 left from federal COVID-19 recovery money helps pay for this.'],
+['ins','C439','Insurance was to repay the cost, less a $5,000 deductible.'],
+['ins','C431','Insurance and state disaster money were to repay this.'],
+['ins','C331 C283 C249','The city expected its insurer to repay this after a review of its coverage.'],
+['ins','C237 C238','The city expected its insurer to repay this.'],
+['ins','C303','The city expected insurance to repay this after the pump station fire.'],
+['ins','C287 C288','The city expected insurance to cover this repair after the pump station fire.'],
+['ins','C263','The report says the insurer confirmed it would repay this. The deductibles come to $235,000.'],
+['ins','C227 C196 C197 C180','The city planned to ask its insurer to repay this after the pump station fire.'],
+['loan','C415 C416','Sewer bonds pay for this project, and sewer fees repay the bonds.'],
+['loan','C298 C299','Sewer bonds help pay for this. The city said it would ask the basin’s builder to pay it back.'],
+['loan','C350','The city borrowed $500,000 for this and repays $569,547 over seven years.'],
+['loan','C222','The $10M plan counted on borrowing $4M, $525,000 in federal recovery money and at least $350,000 from insurance.'],
+['loan','C259','The $10M plan for this project counted on borrowing $4M.'],
+['oth','C413','The National Fish and Wildlife Foundation pays the full cost.'],
+['oth','C371','The National Fish and Wildlife Foundation pays all but $504.17.'],
+['oth','C327 C292','A gift to the city for senior services pays for this.'],
+['oth','C179','A gift to the city for senior services pays for this.'],
+['oth','C316','A matching grant from the playground maker cut the price by $76,090.'],
+['oth','C284 C285','A $30,000 National Fitness Campaign grant pays part of this.'],
+['win','C201','This firm was paid to help the city apply for grants.']])for(const i of ids.split(' ')){if(OM[i])throw Error('Listed twice: '+i);OM[i]=[k,t]}
+const DP4=(i,p)=>IQ+`FileOpen.aspx?Type=4&ID=${i}#page=${p}`;
+const omc=d=>OM[d.i]?.[0]||'none',OMK=K.filter(k=>OM[k.i]);
 
-const GS={won:['Awarded','✓'],wait:['No result found','?'],lost:['Turned down or canceled','✕'],plan:['In the plan, award not confirmed','…'],tbd:['Planned, no program named','…'],loan:['Loan to repay','↺']};
+const GS={won:['Awarded','✓'],wait:['No result found','?'],lost:['Turned down or canceled','✕'],plan:['In the plan, award not confirmed','…'],tbd:['Planned, no program named','…'],loan:['Loan or bond to repay','↺']};
 const GR=[
 ['Seawall construction',5e7,'FEMA hazard program (BRIC)','Federal','lost','2025','smdj','Shortlisted, then canceled nationwide.','p114'],
 ['Seawall environmental study',25e5,'State boating agency','State','lost','2025-26','wall','Not selected.','p114'],
@@ -403,8 +464,8 @@ const GR=[
 ['Pier emergency work',null,'Insurance, Cal OES and FEMA','Federal and state','wait','2026-08',RU(20483,1752),'The insurer approved the full scope. No amounts are given.','c156'],
 ['Pier stabilization',225e4,'State funding','State','won','2026-11','pcol','Announced days before part of the pier collapsed.','c156'],
 ['Pier rehabilitation design',963e3,'NOAA, requested through Congress','Federal','won','2026-04',RU(20220,1744),'$788,000 is for the design contract.','c139'],
-['Pier repairs',26e4,'State Coastal Conservancy','State','won','2022-05','https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2022/2205/20220505Board03J_Pacifica_Pier.pdf','Up to this amount.','p115'],
-['Seawall planning',15e5,'State grant','State','won','Earlier years',SH(139),'$900,000 was spent by mid-2025.','p114'],
+['Pier repairs',26e4,'State Coastal Conservancy','State','won','2022-05',['https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2022/2205/20220505Board03J_Pacifica_Pier.pdf',RU(16208,1464)],'Up to this amount. It had to be used by March 2024 unless extended.','p115'],
+['Seawall planning',1500000,'State budget','State','won','2020-05',[RU(12849,1323),SH(139)],'$900,000 was spent by mid-2025, says the capital plan.','p114'],
 ['Winter 2022-23 storm repairs',483631.68,'FEMA','Federal','won','2025-04','fema','Paid or promised so far.','c104'],
 ['1475 Rosita Road slope',272250,'FEMA','Federal','won','2026-06',RU(20333,1748),'75% of the cost.','c145'],
 ['Coastal and other projects',775e4,'State budget','State','won','2021',RU(18491,1621),'For the Esplanade bluff and other projects.','p116'],
@@ -430,8 +491,8 @@ const GR=[
 ['400 Esplanade bluff',4103e3,'State grant','State','plan','2026-06',SH(142),'','p117'],
 ['310-330 Esplanade bluff',2775e3,'State grant','State','plan','2026-06',SH(141),'','p116'],
 ['Manor Drive overcrossing',995e4,'State highway program','State','plan','2026-06',SH(37),'$4.95M is due in 2026-27. $35M more has no source.','p017'],
-['Manor Drive overcrossing',27e5,'County Measure W','County or regional','plan','2026-06',SH(37),'$1.8M was spent by mid-2025.','p017'],
-['Pier rehabilitation',5e5,'State Parks','State','plan','2026-06',SH(140),'$197,000 was spent by mid-2025.','p115'],
+['Manor Drive overcrossing',2700000,'County Measure W','County or regional','won','2022-04',[RU(15327,1451),SH(37)],'$1.8M was spent by mid-2025.','p017'],
+['Pier rehabilitation',500000,'State Parks','State','won','2021-12',[RU(14884,1401),RU(16208,1464),SH(140)],'Must be used before 2028. $197,000 was spent by mid-2025.','p115'],
 ['Electric car chargers',4e5,'Peninsula Clean Energy','County or regional','plan','2026-06',SH(72),'','p050'],
 ['Solar panels on city buildings',75e3,'Peninsula Clean Energy','County or regional','plan','2026-06',SH(73),'','p051'],
 ['Pedro Point trail',105e5,'Not named','','tbd','2027-28',SH(86),'','p063'],
@@ -440,9 +501,75 @@ const GR=[
 ['Clarendon Road drainage',1e6,'Not named','','tbd','2027-28',SH(48),'$7M more has no source.','p027'],
 ['Rockaway Bridge',4e5,'Not named','','tbd','2027-28',SH(149),'','p123'],
 ['Two sewer projects',206e5,'State infrastructure bank (IBank)','State','loan','2023-05',RU(20411,1749),'Lower Linda Mar sewer and plant disinfection.','c062'],
-['Vallemar and Rockaway sewers',2e7,'EPA water loan (WIFIA)','Federal','loan','2025-08','wifia','Up to this amount. Not signed as of July 2026.','p103']]
+['Vallemar and Rockaway sewers',2e7,'EPA water loan (WIFIA)','Federal','loan','2025-08','wifia','Up to this amount. Not signed as of July 2026.','p103'],
+// Council items from July 2016 to June 2023, from g16.py
+['500 Esplanade rock wall','75% of the cost','State disaster aid','State','won','2018-01',[RU(9197,1215),RU(10246,1230)],'Insurance was to pay another 17%.','c399'],
+['400 Esplanade emergency rock wall',1788906.8,'FEMA and Cal OES','Federal and state','won','2018-04',[RU(9753,1224),RU(10841,1237)],'About 94% of the budget. The job cost less than planned, so the city got less.','c376'],
+['400 Esplanade lasting repair',3100000,'FEMA hazard program','Federal','won','2020-11',RU(13582,1334),'','p117'],
+['400 Esplanade lasting repair',492123.11,'State boating agency','State','wait','2021-02',RU(13856,1380),'','p117'],
+['310-330 Esplanade bluff design',409230,'FEMA hazard program','Federal','won','2018-09',RU(10486,1234),'','p116'],
+['310-330 Esplanade bluff construction',3483956,'FEMA hazard program','Federal','won','2020-01',RU(12481,1314),'','p116'],
+['310-330 Esplanade bluff construction',4085052,'State boating agency','State','wait','2020-01',RU(12481,1314),'The city had to match it.','p116'],
+['Buying and clearing 528 and 532 Esplanade',993750,'FEMA hazard program','Federal','won','2017-10',RU(8694,1182),'','c397'],
+['Milagra Creek outfall repair',508632.75,'State disaster aid','State','won','2023-04',RU(16758,1560),'','c304'],
+['Local Coastal Plan update',185000,'Coastal Commission','State','won','2017-08',RU(8217,1177),'','c406'],
+['400 Esplanade coastal trail design',82650,'State Coastal Conservancy','State','won','2018-03',RU(9447,1221),'','c412'],
+['Seawall planning',750000,'State boating agency','State','won','2020-05',RU(12849,1323),'The city had to match it dollar for dollar. Later reports we read do not mention it.','p114'],
+['Seawall planning',750000,'State Ocean Protection Council','State','wait','2018-03',RU(9362,1221),'','p114'],
+['Seawall',null,'FEMA hazard programs','Federal','lost','2022-11',RU(16273,1466),'Not successful as of that date. The report gives no amount.','p114'],
+['Pier wall caps',124895.3,'National Fish and Wildlife Foundation','','won','2018-06',RU(10150,1228),'','c413'],
+['Pier railing',null,'State Wildlife Conservation Board','State','lost','2022-04',RU(15329,1451),'The report gives no amount.','p115'],
+['Palmetto Avenue streetscape',1000000,'One Bay Area Grant','Federal','won','2017-03',[RU(7244,1136),RU(11048,1257)],'','c420'],
+['Highway 1 signal timing',250000,'County Measure A','County or regional','won','2017-03',RU(6961,1135),'For the signals at Reina Del Mar and Fassler.',''],
+['San Pedro Creek planting and checks',450000,'County Transportation Authority','County or regional','won','2018-01',RU(9195,1215),'','c386'],
+['Bike and walking plan',55000,'Transportation Development Act','County or regional','won','2018-07',RU(10251,1230),'Matched by the city.','c368'],
+['Manor Drive overcrossing, first study',610000,'County Measure A','County or regional','won','2018-08',RU(10284,1231),'','c367'],
+['Cabrillo School crossing',157600,'County safe routes to school program','County or regional','won','2018-03',[RU(9419,1222),RU(12479,1314)],'','c315'],
+['Terra Nova High School crossing',null,'County safe routes to school program','County or regional','lost','2018-03',RU(9419,1222),'The city sent in two requests, and one was approved.',''],
+['Paving, 2017-18',671000,'One Bay Area Grant','Federal','won','2018-11',RU(10844,1237),'','c352'],
+['Citywide curb ramps',400000,'Surface Transportation Program','Federal','won','2019-06',[RU(11671,1266),RU(12521,1316)],'','c337'],
+['Cattle Hill parking lot',250000,'County Measure K','County or regional','won','2019-06',RU(11672,1266),'Up to this amount.','c330'],
+['Palmetto sidewalk',250933,'Surface Transportation Program','Federal','won','2020-05',[RU(12795,1322),RU(13608,1335)],'$49,562.68 was left when the job was done.','c301'],
+['North Pacifica walking improvements',249200,'Highway safety program','Federal','won','2022-03',RU(15202,1449),'','c230'],
+['Road safety plan',40000,'Caltrans','State','won','2022-08',RU(15816,1459),'Half of the cost.','c209'],
+['Sharp Park walking improvements',1269801,'One Bay Area Grant, round three','Federal','lost','2023-06',RU(16974,1564),'The county found $1,000,000 from an earlier round and $358,247 elsewhere instead.','c089'],
+['Highway 1 widening',6900000,'State highway program','State','lost','2017-09',RU(8192,1179),'The city gave this up when council dropped the widening.',''],
+['Highway 1 traffic study',375000,'County Measure A','County or regional','plan','2018-19',[RU(8192,1179),DP4(3816,82)],'First set aside for the widening.',''],
+['Parks and trails','At least $200,000','State Parks (Prop 68)','State','wait','2019-10',RU(12171,1275),'Every city was to get a share.',''],
+['Housing and planning rules',160000,'State planning grant (SB 2)','State','wait','2019-11',RU(12276,1276),'',''],
+['Housing plan',150000,'State planning grant (LEAP)','State','won','2020-21',DP4(7147,29),'','c198'],
+['City Hall energy audit',20000,'County energy program','County or regional','won','2018-03',RU(9420,1222),'',''],
+['COVID-19 recovery','$9.2M','American Rescue Plan Act','Federal','won','2021-22',DP4(7147,46),'Paid in two halves. The largest one-time federal amount we found.',''],
+['Alcohol enforcement',45000,'State alcohol agency (ABC)','State','won','2016-07',RU(5971,1112),'Shared with two nearby cities.',''],
+['Alcohol enforcement',40000,'State alcohol agency (ABC)','State','won','2017-06',RU(7760,1142),'Shared with two nearby cities.',''],
+['Homeless outreach',30174,'State corrections board','State','won','2017-07',RU(7834,1175),'',''],
+['Tobacco law enforcement',53886,'State Department of Justice','State','won','2021-03',RU(13957,1384),'',''],
+['Traffic safety',60000,'State traffic safety office','State','won','2020-21',DP4(7147,30),'',''],
+['Traffic safety',75000,'State traffic safety office','State','won','2022-23',DP4(7886,129),'',''],
+['Firefighter equipment',null,'FEMA','Federal','won','2018-01',RU(9016,1215),'Went to the regional fire agency. Pacifica added $22,491.25.',''],
+['Wildfire prevention',null,'Cal Fire','State','wait','2021-05',RU(14032,1387),'Asked for by the regional fire agency. No amount given.',''],
+['Wildfire prevention',250000,'State Coastal Conservancy','State','wait','2021-05',RU(14065,1388),'Asked for by the regional fire agency.',''],
+['Wildfire prevention',300000,'Cal Fire','State','wait','2022-01',RU(14994,1445),'Asked for by the regional fire agency.',''],
+['Wildfire prevention',300000,'Cal Fire','State','wait','2023-02',RU(16559,1555),'Asked for by the regional fire agency.',''],
+['Senior services, 2016-17',172838,'Older Americans Act and state, through the county','Federal and state','won','2016-17',RU(6064,1113),'',''],
+['Senior services, 2017-18',205328,'Older Americans Act and state, through the county','Federal and state','won','2017-18',RU(7636,1141),'',''],
+['Senior services, 2018-19',205987,'Older Americans Act and state, through the county','Federal and state','won','2018-19',RU(10143,1228),'',''],
+['Senior services, 2020-21',213204,'Older Americans Act and state, through the county','Federal and state','won','2020-21',RU(13307,1330),'',''],
+['Senior services, COVID-19 costs',178976,'CARES Act','Federal','won','2020-21',DP4(7147,29),'',''],
+['Child care, 2016-17',1011925,'State, partly through the county','State','won','2016-17',[RU(6185,1117),RU(6187,1117)],'Two contracts: $685,221 and $326,704.',''],
+['Child care, 2017-18',999328,'State, partly through the county','State','won','2017-18',[RU(8007,1176),RU(8044,1177)],'Two contracts: $720,305 and $279,023.',''],
+['Child care, 2018-19',1162496,'State, partly through the county','State','won','2018-19',[RU(10144,1228),RU(10477,1234)],'Two contracts: $814,244 and $348,252.',''],
+['Child care, 2019-20',1254103,'State, partly through the county','State','won','2019-20',[RU(11788,1268),RU(12020,1272)],'Two contracts: $856,966 and $397,137.',''],
+['Child care, 2020-21',1216490,'State, partly through the county','State','won','2020-21',[RU(13246,1329),RU(13360,1332)],'Two contracts: $883,095 and $333,395.',''],
+['Child care, 2021-22',1245278,'State, partly through the county','State','won','2021-22',RU(14351,1394),'',''],
+['Child care, 2022-23',1018853,'State','State','won','2022-23',RU(15673,1456),'A second contract for preschool had no amount yet.',''],
+['After-school science classes',27720,'San Mateo County','County or regional','won','2016-09',RU(6153,1116),'',''],
+['After-school science classes',34976,'San Mateo County','County or regional','won','2017-08',RU(8043,1177),'',''],
+['Sewer bonds',22100000,'Investors, repaid from sewer fees','','loan','2017-06',[DP4(3511,85),RU(7584,1140)],'For the equalization basin and other sewer work.','c415'],
+['Civic Center',4000000,'Bank','','loan','2021-11',RU(14782,1400),'','c222'],
+['Fire engine',500000,'Bank','','loan','2018-11',RU(10866,1238),'The city repays $569,547 over seven years.','c350']]
 .map(([p,a,f,l,s,d,u,n,g])=>({p,a,f,l,s,d,u,n,go:g&&'project-'+g}));
-const gsrc=g=>S[g.u]?src([g.u]):`<a href="${g.u}">Source</a> <span class="tag">${g.u.startsWith(IQ)?'City record':g.u.includes('scc.ca.gov')?'State record':'News report'}</span>`,gday=d=>/^\d{4}-(0\d|1[0-2])$/.test(d)?day(d):d;
+const gsrc=g=>Array.isArray(g.u)?g.u.map((u,i)=>`<a href="${u}">Source ${i+1}</a>`).join(', ')+` <span class="tag">${g.u.some(u=>u.includes('scc.ca.gov'))?'State and city records':'City record'}</span>`:S[g.u]?src([g.u]):`<a href="${g.u}">Source</a> <span class="tag">${g.u.startsWith(IQ)?'City record':g.u.includes('scc.ca.gov')?'State record':'News report'}</span>`,gday=d=>/^\d{4}-(0\d|1[0-2])$/.test(d)?day(d):d;
 const gst=s=>`<span class="tag${s=='lost'?' f':''}"><span aria-hidden="true">${GS[s][1]}</span> ${GS[s][0]}</span>`;
 
 // Programs that could fit projects with no money. Matches are ours, not the city's.
@@ -494,6 +621,16 @@ FL.push(
 {l:'Cost grew',h:'Sharp Park pedestrian work grew 24% through change orders',f:'25 change orders added $390,360.13 to a $1,639,478.21 contract.',w:'The report lists extra sidewalks, driveways, tree work, water meters and resurfacing. Council had approved a cushion of 25%.',q:'Which of these were known before the bid?',u:[RU(19709,1690)],go:'project-c089',go2:'contractor-jjr-construction-inc'},
 {l:'Higher price chosen',h:'The sewer master plan went to the pricier of two firms',f:'Woodard & Curran was hired for $699,142. Ewers asked $639,217.',w:'State law has cities choose engineers on qualifications. Staff also talked the price down by about $75,000.',q:'What does the extra $59,925 buy?',u:[RU(20012,1740)],go:'project-c133',go2:'contractor-woodard-curran'});
 
+// From council reports before July 2023
+FL.push(
+{l:'Insurance fell short',h:'Insurance approved about 59% of the Anza pump station claim',f:'The station was damaged in a fire. By March 2025 the city had asked for $5,787,018.44, and the insurer had approved $3,424,415.80. That leaves $2,362,602.64.',w:'The report says the rest paid for improvements the fire did not cause, such as an extra engine and pump. Money from the 2017 sewer bonds was to cover it.',q:'When did the city learn how much insurance would pay?',u:[RU(18954,1675),RU(16563,1555)],go:'project-c227',go2:'funding',cs:['C227','C180','C088'],o:''},
+{l:'Match needed',h:'A $750,000 seawall grant needed matching city money, and later reports do not mention it',f:'In May 2020 a report said the state boating agency would give $750,000 if the city matched it dollar for dollar. The project’s funding table from November 2022 lists $1,500,000 from the state budget and $1,000,000 from the city, and nothing from the boating agency.',w:'The offer may have run out, or the city may be holding it for a later step.',q:'Was the $750,000 ever used?',u:[RU(12849,1323),RU(16273,1466)],go:'project-p114',go2:'project-c191',cs:['C300','C266','C191'],o:''},
+{l:'Grant not in the plan',h:'A $260,000 pier grant is missing from the current plan',f:'An October 2022 report said this State Coastal Conservancy money had to be used by March 2024 unless extended. The capital plan from June 2026 lists other grants for the pier, but not this one.',w:'The city turned down the repair bids in 2022 and had the whole pier inspected first. The Conservancy said its grant could not pay for the inspection.',q:'Did the grant run out, or was it extended?',u:[RU(16208,1464),SH(140)],go:'project-p115',go2:'project-c193',cs:['C193'],yy:['2022-23','2023-24'],o:''},
+{l:'Estimate grew',h:'The estimate to protect 310-330 Esplanade went from $4.5M to $11.7M',f:'The first figure is from September 2018 and the second from January 2020. By then the city had $3,483,956 in federal grants to build it, and it asked the state for $4,085,052 more. We found no result for that request.',w:'The first figure came before the design work was done.',q:'What changed between the two estimates?',u:[RU(10486,1234),RU(12481,1314)],go:'project-p116',go2:'project-c360',cs:['C360'],yy:['2018-19','2019-20'],d2:'aid'},
+{l:'Above the estimate',h:'All three bids for the Palmetto Avenue streetscape were far above the estimate',f:'The engineer’s estimate was $1.892M and the lowest bid was $3,226,027.50. Council raised the budget from $2.875M to $3,875,000. The city had been told that a $1M federal grant would expire if work was not billed by June 2017.',w:'The report points to a volatile building market, and bidding again could have cost the city the grant.',q:'Why was the estimate so far off?',u:[RU(7244,1136),RU(11048,1257)],go:'project-c420',go2:'funding',cs:['C420']},
+{l:'Repayment unclear',h:'It is unclear how much of the Balboa Way repair the city got back',f:'In May 2020 council approved $2,146,469 to repair this street after the sewer basin job. The report said the city would ask the basin’s builder to pay. A 2022 settlement let the city keep $852,769.08 it had held back from the builder, and the report on it does not mention Balboa Way.',w:'The settlement ended several disputes at once. The report says a lawsuit could have cost the city more.',q:'Who paid for the street repair in the end?',u:[RU(12846,1323),RU(16138,1463)],go:'project-c298',go2:'project-c195',cs:['C298','C195']},
+{l:'Grant given up',h:'The city gave up $6.9M in state money when it dropped the Highway 1 widening',f:'In September 2017 council ended its support for the widening, the only job this money could pay for. It asked to use $375,000 in county sales tax money to study other fixes.',w:'State rules tie this money to one project, and council wanted other ways to ease traffic.',q:'Was the study done, and what did it find?',u:[RU(8192,1179)],go:'funding',cs:[],yy:['2017-18'],o:''});
+
 // Payments with open questions, by kind of question
 const MG={match:['Matching payments',"The city's check lists show these matching amounts, and don't say why. If you know the explanation, please tell us."],
 novote:['Council vote or limit to check','The invoices, and any contract or council vote behind them, would settle these. The amount above covers the two cards where we found no council vote.'],
@@ -508,7 +645,7 @@ const MS=[['match',0,'Matching payments: fire'],['match',0,'Matching payments: s
 
 // Every flag belongs to one or more kinds, and to the contracts it is about
 const FD={pay:'Payment questions',price:'Price and bidding',cost:'Cost growth',gap:'Deficits and savings',aid:'Grants and outside money',vote:'Split votes',rec:'Records that disagree'};
-const LD={'Open question':'pay','Over the yearly limit':'pay','No vote found':'pay','Estimate grew':'cost','Single bidder':'price','Higher price chosen':'price','Low bid not used':'price','Above the quote':'price','No competition':'price','Winner declined':'price','Grew after the bid':'cost','Grew by amendment':'cost','Cost grew':'cost','Many changes':'cost','Draws on savings':'gap','Negative balance':'gap','No money yet':'gap','Future deficit':'gap','Savings run out':'gap','State money uncertain':'gap','Split vote':'vote','Record error':'rec','Tables disagree':'rec','Over budget':'cost','Under budget':'gap'};
+const LD={'Open question':'pay','Over the yearly limit':'pay','No vote found':'pay','Estimate grew':'cost','Single bidder':'price','Higher price chosen':'price','Low bid not used':'price','Above the quote':'price','No competition':'price','Winner declined':'price','Above the estimate':'price','Grew after the bid':'cost','Grew by amendment':'cost','Cost grew':'cost','Many changes':'cost','Draws on savings':'gap','Negative balance':'gap','No money yet':'gap','Future deficit':'gap','Savings run out':'gap','State money uncertain':'gap','Split vote':'vote','Record error':'rec','Tables disagree':'rec','Over budget':'cost','Under budget':'gap'};
 for(const f of FL){f.cs??=[f.go,f.go2].flatMap(g=>g?.startsWith('project-c')?[g.slice(8).toUpperCase()]:/^contractor-(d-w|w-e)/.test(g||'')?K.filter(k=>k.c==g.slice(11)).map(k=>k.i):[]);f.o??=OM[f.cs[0]]?.[1]||'';f.g=[...new Set([LD[f.l]||'aid',...(f.d2?[f.d2]:[]),...(f.o||f.l=='No competition'?['aid']:[])])]}
 for(const f of FL){f.a=(window.SITE?.explained||[]).find(a=>a.title==f.h);if(f.a)f.l='Explained'}
 const TOP=['Pier estimate','Savings are forecast','The $50M seawall','Headworks design','One firm bid on the Rosita','Matching payments: fire','Planning contract limit'].map(fx);
@@ -615,16 +752,16 @@ const DP=d=>/Wastewater/.test(d.dep)?'Sewer and wastewater':/Public Works|Engine
 const won=d=>bidsOf(d).find(b=>b.o=='Won'),PR=d=>{const w=won(d);return!w?'No competition listed':w.r==1?'Lowest price won':w.r?'A higher price won':'Prices not shown'};
 const cnt=(ds,f)=>{const m={};for(const d of ds)for(const x of f(d))m[x]=(m[x]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])};
 const ROWS={dept:['Department',d=>[DP(d)],x=>x],staff:['Staff contact, by job',stOf,x=>x],council:['Council member who made the motion',d=>d.m?[d.m]:[],x=>O[x][0]],fund:['Outside money',d=>[omc(d)],x=>OC[x]]};
-let topF=[];const KG=()=>KA.filter(inY),COLS={how:['How the firm was chosen',how,x=>x],price:['Which price won',PR,x=>x],firm:['Firms with the most items',d=>topF.includes(d.c)?d.c:'other',x=>x=='other'?'All other firms':CN[x]],flag:['What there is to ask about',fkOf,x=>x=='none'?'Nothing flagged yet':FD[x]],fund:['Outside money',omc,x=>OC[x]]},ar=x=>Array.isArray(x)?x:[x],lst=x=>['other','Other','none','nc'].includes(x);
+let topF=[];const KG=()=>KA.filter(inY),COLS={how:['How the firm was chosen',how,x=>x],price:['Which price won',PR,x=>x],firm:['Firms with the most items',d=>topF.includes(d.c)?d.c:'other',x=>x=='other'?'All other firms':CN[x]],flag:['What there is to ask about',fkOf,x=>x=='none'?'Nothing flagged yet':FD[x]],fund:['Outside money',omc,x=>OC[x]]},ar=x=>Array.isArray(x)?x:[x],lst=x=>['other','Other','none'].includes(x);
 let cr='dept',cc='how',cell='';
 const grid=()=>{const Z=KG();topF=cnt(Z,d=>[d.c]).slice(0,8).map(x=>x[0]);const R=ROWS[cr],Q=COLS[cc],rows=cnt(Z,R[1]).slice(0,12),cols=cnt(Z,d=>ar(Q[1](d))).sort((a,b)=>lst(a[0])-lst(b[0]));rows.sort((a,b)=>lst(a[0])-lst(b[0]));return{R,Q,rows,cols}};
 function cross(){if(!$('#cx'))return;const Z=KG(),{R,Q,rows,cols}=grid(),N=Z.length,at=(r,c)=>Z.filter(d=>R[1](d).includes(r)&&ar(Q[1](d)).includes(c));
 $('#cx').innerHTML=`<table class="cx" aria-label="Number of contract items"><thead><tr><th scope="col">${R[0]}</th>${cols.map(([c,n])=>`<th scope="col">${esc(Q[2](c))}<small>${n} in all</small></th>`).join('')}</tr></thead><tbody>${rows.map(([r,t],i)=>`<tr><th scope="row">${esc(R[2](r))}<small>${t} item${t>1?'s':''}</small></th>${cols.map(([c],j)=>{const n=at(r,c).length,p=n/t;return`<td>${n?`<button data-cell="${i}-${j}" aria-pressed="${cell==i+'-'+j}" aria-label="${esc(R[2](r))}, ${esc(Q[2](c))}: ${n}" style="background:color-mix(in srgb,var(--bar) ${Math.round(8+p*42)}%,var(--bg))">${n}</button>`:'<span>0</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 $('#cr').value=cr;$('#cc').value=cc;const e=$('#cxp');if(!cell){e.innerHTML='<p>Select a number to see the contracts behind it.</p>';return}
 const[i,j]=cell.split('-');if(!rows[i]||!cols[j]){cell='';return cross()}const[r,t]=rows[i],[c,n]=cols[j],ds=at(r,c).sort((a,b)=>(b.amt||0)-(a.amt||0)),a=ds.length/t,b=n/N,nm=esc(R[2](r)),cn=esc(Q[2](c)),few=t<10;
-e.innerHTML=`<h3>${nm}: ${cn}</h3><p>${ds.length} of this row's ${t} items, or ${pct(a)}. Across all ${N} items it is ${pct(b)}.${few?' With fewer than 10 items, a share like this can come from chance.':''}</p>${cr=='council'?'<p>This member made the motion, usually one motion for a whole list of routine items. It does not show a preference for a firm.</p>':cr=='staff'?'<p>Being listed means that job is the contact for questions about the item. Reports often list several people, and the record does not say who picked the firm.</p>':''}${cr=='fund'||cc=='fund'?'<p>From what each staff report says about its funding. Shares of gas and sales taxes are not counted as outside money. Reports from before July 2023 have not been read for this yet.</p>':''}${cc=='flag'?'<p>One contract can have more than one kind of flag. A flag is a question, not a finding of wrongdoing.</p>':''}<ul style="padding-left:20px;margin-top:8px">${ds.slice(0,8).map(d=>`<li>${prj(d)}, ${con(d.c)}${d.amt||d.lim?', '+amd(d):''}${cc=='flag'&&c!='none'?'. '+[...new Set(FL.filter(f=>f.cs.includes(d.i)&&f.g.includes(c)).map(f=>f.l))].join(', '):''}</li>`).join('')}</ul>${ds.length>8?`<p>And ${ds.length-8} more.</p>`:''}${cr=='dept'||cr=='fund'||cr=='staff'?'':`<p><a href="#official-${r}">Open ${nm}'s page</a></p>`}`}
+e.innerHTML=`<h3>${nm}: ${cn}</h3><p>${ds.length} of this row's ${t} items, or ${pct(a)}. Across all ${N} items it is ${pct(b)}.${few?' With fewer than 10 items, a share like this can come from chance.':''}</p>${cr=='council'?'<p>This member made the motion, usually one motion for a whole list of routine items. It does not show a preference for a firm.</p>':cr=='staff'?'<p>Being listed means that job is the contact for questions about the item. Reports often list several people, and the record does not say who picked the firm.</p>':''}${cr=='fund'||cc=='fund'?'<p>From what each staff report says about its funding. Shares of gas and sales taxes are not counted as outside money.</p>':''}${cc=='flag'?'<p>One contract can have more than one kind of flag. A flag is a question, not a finding of wrongdoing.</p>':''}<ul style="padding-left:20px;margin-top:8px">${ds.slice(0,8).map(d=>`<li>${prj(d)}, ${con(d.c)}${d.amt||d.lim?', '+amd(d):''}${cc=='flag'&&c!='none'?'. '+[...new Set(FL.filter(f=>f.cs.includes(d.i)&&f.g.includes(c)).map(f=>f.l))].join(', '):''}</li>`).join('')}</ul>${ds.length>8?`<p>And ${ds.length-8} more.</p>`:''}${cr=='dept'||cr=='fund'||cr=='staff'?'':`<p><a href="#official-${r}">Open ${nm}'s page</a></p>`}`}
 const cellOf=(a,b,r,c)=>{const o=[cr,cc];[cr,cc]=[a,b];const g=grid();[cr,cc]=o;return[a,b,g.rows.findIndex(x=>x[0]==r)+'-'+g.cols.findIndex(x=>x[0]==c)].join()};
-function links(){const now=KA.filter(CHK),oM=OMK.filter(CHK),oF=oM.filter(d=>FK[d.i]),nF=now.filter(d=>FK[d.i]&&!OM[d.i]),kf=KA.filter(d=>FK[d.i]),pf=kf.filter(d=>DP(d)=='Public works and engineering'||DP(d)=='Sewer and wastewater'),pa=KA.filter(d=>DP(d)=='Public works and engineering'||DP(d)=='Sewer and wastewater'),nf=now.length-oM.length,cf=kf.filter(d=>DP(d)=='Community development');const add=d=>/^Added/.test(how(d)),cd=KA.filter(d=>DP(d)=='Community development'),oth=KA.filter(d=>DP(d)!='Community development'),cons=KA.filter(d=>d.cc).length,pr=KA.filter(d=>won(d)?.r),hiw=pr.filter(d=>won(d).r>1),hi=hiw.length,hif=new Set(hiw.map(d=>d.c)).size,his=hiw.filter(d=>/Public|Sewer/.test(DP(d))).length,xv=KA.filter(d=>d.x?.length).length,cdp=cf.filter(d=>/planning/i.test(d.w)).length,nce=KA.filter(d=>d.c.startsWith('nce')),ry=JF['Roland Yip'],yn=nce.filter(d=>stOf(d).includes(ry)).length;
+function links(){const oM=KA.filter(d=>OM[d.i]),oF=oM.filter(d=>FK[d.i]),nF=KA.filter(d=>FK[d.i]&&!OM[d.i]),kf=KA.filter(d=>FK[d.i]),pf=kf.filter(d=>DP(d)=='Public works and engineering'||DP(d)=='Sewer and wastewater'),pa=KA.filter(d=>DP(d)=='Public works and engineering'||DP(d)=='Sewer and wastewater'),nf=KA.length-oM.length,cf=kf.filter(d=>DP(d)=='Community development');const add=d=>/^Added/.test(how(d)),cd=KA.filter(d=>DP(d)=='Community development'),oth=KA.filter(d=>DP(d)!='Community development'),cons=KA.filter(d=>d.cc).length,pr=KA.filter(d=>won(d)?.r),hiw=pr.filter(d=>won(d).r>1),hi=hiw.length,hif=new Set(hiw.map(d=>d.c)).size,his=hiw.filter(d=>/Public|Sewer/.test(DP(d))).length,xv=KA.filter(d=>d.x?.length).length,cdp=cf.filter(d=>/planning/i.test(d.w)).length,nce=KA.filter(d=>d.c.startsWith('nce')),ry=JF['Roland Yip'],yn=nce.filter(d=>stOf(d).includes(ry)).length;
 const card=(h,p,w,s)=>`<div><h3>${h}</h3><p>${p}</p><p class="why"><b>Keep in mind:</b> ${w}</p>${s?`<button class="btn q" data-show="${s}">Show in the grid</button>`:''}</div>`;
 if(!KG().length)return `<section class="tint0" id="links"><div class="w"><h2>Contracts, officials and firms in ${yr}</h2>${noY('council contracts','connections')}</div></section>`;
 return `<section class="tint0" id="links"><div class="w"><h2>How decision-makers, firms and funding connect</h2><p style="margin-top:8px;max-width:70ch">Cross the people, departments and outside money behind ${KG().length} contract items ${KSP()} with the firms that got the work and what there is to ask about. A link shows who was involved. It does not show favoritism.</p>
@@ -632,14 +769,14 @@ ${yr!=ALL?'':`<div class="lk">${cd.length&&cd.filter(add).length/cd.length<=.5?'
 ${card(`A higher price won ${hi} of the ${pr.length} competitions that show a price order`,`${cap1(HN(hif))} different firms won them. ${his} of the ${hi} were sewer or public works jobs, where most competitions happen.`,'Design work is often judged on qualifications, and some low bids were ruled out.',cellOf('dept','price','Public works and engineering','A higher price won'))}
 ${yn*2<=nce.length?'':card(`The city engineer is a contact on most items for one busy firm`,`The city engineer is a staff contact on ${yn} of the ${nce.length} items for ${con(nce[0].c)}.`,`The city engineer oversees street design and is listed on ${KA.filter(d=>jobs(d).includes(ry)).length} of all ${KA.length} items. Most of this firm's money is for pavement design.`,cellOf('staff','firm',ry,nce[0].c))}
 ${card('Council votes say little about who favors a firm',`${KA.length-xv} of ${KA.length} contract items passed with no one voting no, and ${cons} were on the consent calendar, where one motion usually passes a list of routine items.`,'Who was in office explains most differences between members.')}
-${card(`${oF.length} of the ${oM.length} contracts tied to outside money have something to ask about`,`These are contracts since July 2023. For those with no outside money named, it is ${nF.length} of ${nf}. Outside money means grants, disaster aid, loans, insurance, and firms hired to collect it.`,'We looked harder at this group, and grants come with extra rules and paperwork.',cellOf('fund','flag','fed','aid'))}
+${card(`${oF.length} of the ${oM.length} contracts tied to outside money have something to ask about`,`For contracts with no outside money named, it is ${nF.length} of ${nf}. Outside money means grants, gifts, disaster aid, loans, insurance, and firms hired to collect it.`,'We looked harder at this group, and grants come with extra rules and paperwork.',cellOf('fund','flag','fed','aid'))}
 ${card('Flags roughly follow how many contracts a department has',`Sewer and public works have ${pct(pf.length/kf.length)} of the flagged contracts and ${pct(pa.length/KA.length)} of all contracts. Community development has ${cf.length} of the ${kf.length}, ${cdp==cf.length?'all':cdp} of them for on-call planning firms.`,'Flags come from the reports we read closely, so a low count does not mean there is nothing to find.',cellOf('dept','flag','Community development','cost'))}</div>`}
 <div class="fd" style="margin-top:26px;scroll-margin-top:12px"><b style="color:var(--ink);font-size:17px">Compare them yourself</b><div class="row" style="margin:6px 0 0"><select id="cr" aria-label="Rows">${Object.entries(ROWS).map(([i,r])=>`<option value="${i}">${r[0]}</option>`).join('')}</select><select id="cc" aria-label="Compare with">${Object.entries(COLS).map(([i,r])=>`<option value="${i}">${r[0]}</option>`).join('')}</select></div></div>
 <p class="src">Number of contract items. A darker box is a larger share of that row. On a phone, swipe sideways for more.</p><div class="scroll" id="cx" tabindex="0" role="region" aria-label="Comparison grid"></div><div class="fpanel" id="cxp" aria-live="polite"></div>
 <div class="gap"><h3>What would make these links stronger</h3><ul><li>Campaign donations to council members, and members' financial interest forms</li><li>Who owns and runs each firm</li><li>Who scored each proposal, and the scores</li><li>Smaller contracts staff signed without a council vote</li></ul></div><p class="src">${src(['arch'])}</p></div></section>`}
 const staffOf=k=>{const ds=k.filter(d=>!d.off),r=cnt(ds,stOf);return r.length?`<h2 style="margin-top:34px">Staff jobs listed on these contracts</h2>${tbl(['Staff contact','With this firm','On all contracts'],r.map(([i,n])=>({c:[esc(i),`${n} of ${ds.length}`,`${KA.filter(d=>jobs(d).includes(i)).length} of ${KA.length}`]})))}<p class="src">A job here is the contact for the item. It does not mean that person picked the firm.</p>`:''};
 const firmsOf=i=>{const r=cnt(ST[i].k,d=>[d.c]).filter(x=>x[1]>1).slice(0,8);return r.length?`<h2 style="margin-top:34px">Firms named with this person more than once</h2>${tbl(['Firm','With this person',"Firm's items in all"],r.map(([c,n])=>({c:[con(c),n,KA.filter(d=>d.c==c).length]})))}`:''};
-let ysel=6,gsel='wait',glv='all',fsel='all';
+let ysel=6,gsel='',glv='all',gall=false,fsel='all';
 function years(){const H=170,g=Math.max(...FC10.map(y=>y[1]+(y[0]=='2026-27'?0:y[3]))),hi=FC10[0][2],lo=-FC10[10][2],T=hi+lo,z=hi/T*100;
 const col=(i,body,l)=>`<button data-yr="${i}" aria-pressed="${i==ysel}" aria-label="${l}"><span class="pl">${body}</span><small>${FC10[i][0].slice(2)}</small></button>`;
 return `<div class="two"><div><h2>The gap grows from $2.3M to $6.5M</h2><p class="src" style="margin-top:6px"><i class="ky" style="background:var(--flag)"></i>Gap in the city's forecast <i class="ky ex"></i>Extra gap if the state doesn't pay</p><div class="yrs">${[5e6,1e7].map(v=>`<span class="gl" style="bottom:calc(${v/g*190}px + var(--yb))">$${v/1e6}M</span>`).join('')}${FC10.map((y,i)=>{const e=i?y[3]:0;return col(i,`<i style="bottom:0;height:${y[1]/g*100}%;background:var(--flag)"></i>${e?`<i class="ex" style="bottom:calc(${y[1]/g*100}% + 2px);height:calc(${e/g*100}% - 2px)"></i>`:''}${i?'':'<b style="bottom:2px">$0</b>'}`,`${y[0]}: gap ${usd(y[1])}`)}).join('')}</div></div>
@@ -647,9 +784,11 @@ return `<div class="two"><div><h2>The gap grows from $2.3M to $6.5M</h2><p class
 function yread(){const y=FC10[ysel],e=$('#yrd');if(!e)return;document.querySelectorAll('[data-yr]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.yr==ysel));
 e.innerHTML=`<h3>${y[0]}</h3><p>${ysel?`The gap is ${usd(y[1])}, and savings end the year at ${y[2]<0?usd(-y[2])+' below zero':usd(y[2])}. If the state never paid from 2027-28 on, that year's gap would be ${usd(y[1]+y[3])} and savings would be ${NOPAY[ysel]<0?usd(-NOPAY[ysel])+' below zero':usd(NOPAY[ysel])}.`:'The forecast balances this year because the city expects to save $1.57M from empty jobs. Savings end the year at $21.8M.'}</p>`}
 const amt=a=>!a?'Not stated':typeof a=='string'?a:val(a);
-function glist(){const e=$('#glist');if(!e)return;const GR=GRY();if(yr!=ALL&&GR.length&&!GR.some(g=>gsel=='all'||g.s==gsel))gsel='all';const L=GR.filter(g=>(gsel=='all'||g.s==gsel)&&(glv=='all'||g.l.includes(glv))),n=k=>GR.filter(g=>(k=='all'||g.s==k)&&(glv=='all'||g.l.includes(glv))).length;
-$('#gchips').innerHTML=[['all','All'],...Object.entries(GS).map(([k,v])=>[k,v[0]])].filter(([k])=>yr==ALL||k=='all'||k==gsel||n(k)).map(([k,l])=>`<button class="chip" data-gs="${k}" aria-pressed="${k==gsel}">${l} ${n(k)}</button>`).join('');
-e.innerHTML=L.length?tbl(['For','Amount','From','Status','Date','Source'],L.map(g=>({c:[(g.go?`<a href="#${g.go}">${esc(g.p)}</a>`:esc(g.p))+(g.n?`<br><small>${esc(g.n)}</small>`:''),amt(g.a),esc(g.f)+(g.l?`<br><small>${g.l}</small>`:''),gst(g.s),`<span class="nw">${gday(g.d)}</span>`,gsrc(g)]}))):yr!=ALL&&!GR.length?noY('grants or loans','funding'):'<p style="margin-top:16px">Nothing matches. Choose another list.</p>'}
+// By status, then newest first
+const gkey=g=>{const d=String(g.d),m=d.match(/^(\d{4})-(\d\d)$/),t=d.match(/(\d{4})$/);return m?+m[2]>12?m[1]+'-07':d:t?t[1]+'-06':d},GSO=Object.keys(GS),gord=(a,b)=>GSO.indexOf(a.s)-GSO.indexOf(b.s)||gkey(b).localeCompare(gkey(a));
+function glist(){const e=$('#glist');if(!e)return;const GR=GRY();const gs=yr==ALL?gsel||'wait':GR.some(g=>g.s==gsel)?gsel:'all';const L=GR.filter(g=>(gs=='all'||g.s==gs)&&(glv=='all'||g.l.includes(glv))).sort(gord),m=gall?L.length:15,n=k=>GR.filter(g=>(k=='all'||g.s==k)&&(glv=='all'||g.l.includes(glv))).length;
+$('#gchips').innerHTML=[['all','All'],...Object.entries(GS).map(([k,v])=>[k,v[0]])].filter(([k])=>yr==ALL||k=='all'||k==gs||n(k)).map(([k,l])=>`<button class="chip" data-gs="${k}" aria-pressed="${k==gs}">${l} ${n(k)}</button>`).join('');
+e.innerHTML=L.length?tbl(['For','Amount','From','Status','Date','Source'],L.slice(0,m).map(g=>({c:[(g.go?`<a href="#${g.go}">${esc(g.p)}</a>`:esc(g.p))+(g.n?`<br><small>${esc(g.n)}</small>`:''),amt(g.a),esc(g.f)+(g.l?`<br><small>${g.l}</small>`:''),gst(g.s),`<span class="nw">${gday(g.d)}</span>`,gsrc(g)]})))+(L.length>m?moreBtn(L.length,'gall'):''):yr!=ALL&&!GR.length?noY('grants or loans','funding'):'<p style="margin-top:16px">Nothing matches. Choose another list.</p>'}
 const pgs=p=>`<div><span class="tag${p.o?' ok':''}">${p.t}</span><h3>${p.n}</h3><p class="src" style="margin:0">${p.b}</p><p>${p.w}</p><p><b>Could fit:</b> ${p.p.filter(i=>PJ[i]).map(i=>`<a href="#project-${i}">${esc(PNM[i]||PJ[i].n)}</a> (${usd(needs(i))})`).join(', ')}</p><p class="src" style="margin:0"><a href="${p.u}">Program source</a> <span class="tag">${p.k}</span></p></div>`;
 const PNM={p114:'Seawall',p042:'New library',p017:'Manor Drive overcrossing',p034:'Fire stations 71 and 72',p115:'Pier rehabilitation',p053:'Rockaway parking',p063:'Pedro Point trail',p029:'Monterey Road drainage',p027:'Clarendon Road drainage',p032:'Lower Linda Mar storm drain',p019:'Adobe Drive bridge',p066:'Cattle Hill trailhead park',p064:'Frontierland lower park',p065:'Frontierland upper park',p061:'Sanchez Field',p023:'Oceana bike lanes',p030:'Rockaway Beach Avenue drainage'};
 const FT=[['Gas tax',-701358,19685],['Measure A road tax',-347479,16617],['Stormwater',-112603,889],['Beach parking',-94424,-182101],['General capital improvement',-23186,1813]];
@@ -673,15 +812,15 @@ const om=OMK.filter(inY);return `<div class="band">${Y?gfIntro(Y):intro('City sa
 <div><h3>This year relies on empty jobs</h3><p>The budget spends $1.6M more than its income. The city expects to save $1.57M because some jobs will sit empty.</p><p class="src" style="margin:0">${src(['bdep','fcst'])}</p></div></div>
 <h2 style="margin-top:36px">Five funds start 2026-27 below zero</h2>${tbl(['Fund','Start of 2026-27','End of 2026-27'],FT.map(([l,a,b])=>({c:[l,`<span class="no">${mny(a)}</span>`,b<0?`<span class="no">${mny(b)}</span>`:mny(b)]})))}<p class="src">Projected. The city expects four of the five to recover by June 2027. ${src(['fund'])}</p></div></section>
 <section id="g-ms"><div class="w"><h2>Payments with open questions</h2><p style="margin-top:8px;max-width:70ch">The city's records leave a question open about each of these. That does not mean money was misspent or that a firm did anything wrong. Choose a group to see the records.</p><div id="ms" class="msl" role="group" aria-label="Kinds of question"></div><p class="src">These are different kinds of amounts, so we don't add them up. Many of the jobs were paid from sewer, street or grant money, so they don't explain the General Fund gap above.</p><div id="msr" aria-live="polite"></div></div></section>
-<section class="tint0" id="g-gr"><div class="w"><h2>Grants and loans, by result</h2><p style="margin-top:8px;max-width:70ch">What the city asked for, won, lost or counts on, from council reports and the capital plan. Regular shares of gas and sales taxes are left out. Some rows overlap, so they are not added up.</p><div class="chips" id="gchips"></div><div class="row" style="margin:0"><select id="glv" aria-label="Who pays"><option value="all">Any level of government</option><option value="Federal">Federal</option><option value="tate">State</option><option value="County">County or regional</option></select></div><div id="glist"></div></div></section>
+<section class="tint0" id="g-gr"><div class="w"><h2>Grants and loans, by result</h2><p style="margin-top:8px;max-width:70ch">What the city asked for, won, lost or counts on, from council reports, budget books and the capital plan since July 2016. Regular shares of gas and sales taxes are left out. Some rows overlap, so they are not added up.</p><div class="chips" id="gchips"></div><div class="row" style="margin:0"><select id="glv" aria-label="Who pays"><option value="all">Any level of government</option><option value="Federal">Federal</option><option value="tate">State</option><option value="County">County or regional</option></select></div><div id="glist"></div></div></section>
 <section id="g-pg"><div class="w"><h2>Programs that could help now</h2><p style="margin-top:8px;max-width:70ch">These are possibilities, not expected money. We matched them to projects from each program's own rules. Amounts in brackets are what each project still needs. Check dates with the program.</p><div class="lk">${PG.map(pgs).join('')}</div><div class="gap"><h3>No program matched yet</h3><ul>${un.map(([i,a])=>`<li><a href="#project-${i}">${esc(PNM[i])}</a>, ${usd(a)}</li>`).join('')}</ul></div><p class="src">${src(['unf'])}</p></div></section>
 <section class="tint0" id="g-fl"><div class="w"><h2>More about deficits and outside money</h2><p class="src">A flag points to a record to ask about. It is not a finding of wrongdoing.</p>${flist6(fl)}</div></section>
-<section id="g-om"><div class="w"><h2>${om.length?`${om.length} council contract${om.length>1?'s':''} involve${om.length>1?'':'s'} outside money${yin()}`:'Council contracts that involve outside money'}</h2><p style="margin-top:8px;max-width:70ch">Grants often come with deadlines and buying rules, so how the city hired matters more here. Contracts with something to ask about come first. Reports from before July 2023 have not been checked yet, apart from one repair.</p>${om.length?`${omTable()}<div class="row"><button class="btn q" data-show="fund,flag,">Compare in the grid</button></div>`:`<div class="gap nod"><h3>Not checked yet for ${yr}</h3><p>We have read staff reports for grants and loans only from July 2023 on.</p><div class="row"><a class="btn q" href="#funding@all">See all years</a></div></div>`}</div></section>
-<section style="padding-top:0"><div class="w"><div class="gap" style="margin-top:0"><h3>Not found yet</h3><ul><li>Results of the ${GW.length} open funding requests</li><li>How the FEMA appeals ended</li><li>Pacifica's share of the state's one-time vehicle fee payment</li><li>The signed terms of the federal sewer loan</li><li>What the insurer, the state and FEMA have agreed to pay for the pier</li></ul><div class="row"><button class="btn q" data-reqf="1">Copy a records request for these</button><span id="cp" role="status"></span></div></div><div class="row"><button class="btn" data-ask="funding">Ask about this page</button></div></div></section>`};
+<section id="g-om"><div class="w"><h2>${om.length?`${om.length} council contract${om.length>1?'s':''} involve${om.length>1?'':'s'} outside money${yin()}`:'Council contracts that involve outside money'}</h2><p style="margin-top:8px;max-width:70ch">Grants often come with deadlines and buying rules, so how the city hired matters more here. Contracts with something to ask about come first. This comes from each contract’s staff report.</p>${om.length?`${omTable()}<div class="row"><button class="btn q" data-show="fund,flag,">Compare in the grid</button></div>`:`${noY('contracts with outside money','funding')}`}</div></section>
+<section style="padding-top:0"><div class="w"><div class="gap" style="margin-top:0"><h3>Not found yet</h3><ul><li>Results of the ${GW.length} funding requests with no answer on record</li><li>How the FEMA appeals ended</li><li>Pacifica's share of the state's one-time vehicle fee payment</li><li>The signed terms of the federal sewer loan</li><li>What the insurer, the state and FEMA have agreed to pay for the pier</li></ul><div class="row"><button class="btn q" data-reqf="1">Copy a records request for these</button><span id="cp" role="status"></span></div></div><div class="row"><button class="btn" data-ask="funding">Ask about this page</button></div></div></section>`};
 // The same flags on the opening page, by kind
 function closer(){const e=$('#cl');if(!e)return;const A=[...FLY()],L=A.filter(f=>fsel=='all'||f.g.includes(fsel)),c=[['all','All',A.length],...Object.entries(FD).map(([k,l])=>[k,l,A.filter(f=>f.g.includes(k)).length])].filter(x=>x[2]||x[0]==fsel);
 e.innerHTML=`<div class="chips" role="group" aria-label="Kind of flag">${c.map(([k,l,n])=>`<button class="chip" data-fd="${k}" aria-pressed="${k==fsel}">${l} ${n}</button>`).join('')}</div>${L.length?'':`<p>Nothing flagged${yin()} for this kind yet.</p>`}<div class="flags" style="margin-top:0">${L.slice(0,6).map(flag).join('')}</div>${L.length>6?`<details style="margin-top:14px"><summary>See ${L.length-6} more from city records</summary><div class="flags">${L.slice(6).map(flag).join('')}</div></details>`:''}`}
-const capAid=id=>{const g=GR.filter(x=>x.go=='project-'+id),p=PG.filter(x=>x.p.includes(id)),f=flagsOf('project-'+id);return `${g.length?`<section class="tint0"><div class="w"><h2>Grants and loans for this project</h2>${tbl(['For','Amount','From','Status','Source'],g.map(x=>({c:[esc(x.p)+(x.n?`<br><small>${esc(x.n)}</small>`:''),amt(x.a),esc(x.f),gst(x.s),gsrc(x)]})))}</div></section>`:''}${p.length?`<section><div class="w"><h2>Programs that could help</h2><p class="src">Possibilities, not expected money.</p><div class="lk">${p.map(pgs).join('')}</div></div></section>`:''}${f.length?`<section${p.length?' style="padding-top:0"':''}><div class="w"><h2>Worth a closer look</h2><div class="flags">${f.map(flag).join('')}</div></div></section>`:''}`};
+const capAid=id=>{const g=GR.filter(x=>x.go=='project-'+id).sort(gord),p=PG.filter(x=>x.p.includes(id)),f=flagsOf('project-'+id);return `${g.length?`<section class="tint0"><div class="w"><h2>Grants and loans for this project</h2>${tbl(['For','Amount','From','Status','Source'],g.map(x=>({c:[esc(x.p)+(x.n?`<br><small>${esc(x.n)}</small>`:''),amt(x.a),esc(x.f),`${gst(x.s)}<br><small>${gday(x.d)}</small>`,gsrc(x)]})))}</div></section>`:''}${p.length?`<section><div class="w"><h2>Programs that could help</h2><p class="src">Possibilities, not expected money.</p><div class="lk">${p.map(pgs).join('')}</div></div></section>`:''}${f.length?`<section${p.length?' style="padding-top:0"':''}><div class="w"><h2>Worth a closer look</h2><div class="flags">${f.map(flag).join('')}</div></div></section>`:''}`};
 
 // Past years: two column charts, the chosen year in words, and where it differed from the budget
 let hy=0,hs='all';const HL0=HY.findLastIndex(y=>y.T.out[2]!=null);
@@ -713,7 +852,7 @@ const tbl=(h,rows,c='stack')=>`<table class="${c}"><thead><tr>${h.map(x=>`<th sc
 const val=n=>`<span class="n">${usd(n)}</span>`,amd=d=>d.amt==null&&d.lim?'Up to '+usd(d.lim):usd(d.amt),vam=d=>`<span class="n">${amd(d)}</span>`,fsum=f=>{const l=sum(f.k.filter(d=>d.amt==null),d=>d.lim);return f.sum?usd(f.sum):l?'Up to '+usd(l):f.k.length?'No amount given':'$0'},moreBtn=(n,k)=>`<button class="btn q more" data-more="${k}">Show all ${n}</button>`;
 const bidRows=(d,bs)=>{const m=Math.max(...bs.map(b=>b.a||0),1),o=[...bs].sort((a,b)=>(a.a??1e12)-(b.a??1e12)||(b.o=='Won')-(a.o=='Won'));return `<div class="bars">${o.map(b=>bar(`<b>${esc(CN[b.b])}</b><br><small>${b.o=='Won'?'Won':esc(b.o)}${b.n?'. '+esc(b.n):''}</small>`,b.a||0,m,b.a==null?'No price':usd(b.a),b.o=='Won'?'h':'l','contractor-'+b.b)).join('')}</div>`};
 
-const K23=K.filter(CHK),PICKS=[pier,...['Lower Linda Mar sewer rehabilitation','Headworks rehabilitation design','FY 2025-26 pavement resurfacing','Playground improvements at four parks'].map(w=>K23.find(k=>k.w.startsWith(w)&&k.k))].filter(Boolean);pick=PICKS[0].id;
+const K23=K.filter(d=>d.d>='2023-07'),PICKS=[pier,...['Lower Linda Mar sewer rehabilitation','Headworks rehabilitation design','FY 2025-26 pavement resurfacing','Playground improvements at four parks'].map(w=>K23.find(k=>k.w.startsWith(w)&&k.k))].filter(Boolean);pick=PICKS[0].id;
 function chain(){const d=D[pick],b=bidsOf(d),lo=b.filter(x=>x.o!='Won');
 return `<div class="chain"><div class="link"><small>Department</small><strong>${esc(DEP(d))}</strong><p>${d.st?'Staff contact: '+esc(jobs(d)[0])+'.':''} The report does not tie this contract to one budget line.</p><a class="go" href="#budget">See the budget</a></div>
 <div class="link"><small>Project</small><strong>${esc(d.w)}</strong><p>${amd(d)}${d.amt==null&&!d.lim?' (no total cost)':' approved'}. Chosen by: ${how(d).toLowerCase()}.</p><a class="go" href="#project-${d.id}">Open the project</a></div>
@@ -839,7 +978,7 @@ if(d.cell){cell=d.cell;cross();$(`[data-cell="${cell}"]`).focus({preventScroll:t
 else if(d.show&&!$('#links')){[cr,cc,cell]=d.show.split(',');location.hash='connections'}
 else if(d.hs){hs=d.hs;hist();$(`[data-hs="${hs}"]`).focus({preventScroll:true})}
 else if(d.hy){const y=HY[+d.hy].y;if(!$('#hist').dataset.full)location.hash='history@'+y;else{const n=[...document.querySelectorAll('[data-hy]')].indexOf(b),t=$('#past').getBoundingClientRect().top;setY(y);scrollBy(0,$('#past').getBoundingClientRect().top-t);document.querySelectorAll('[data-hy]')[n].focus({preventScroll:true})}}
-else if(d.yr){ysel=+d.yr;yread()}else if(d.gs){gsel=d.gs;glist();$(`[data-gs="${gsel}"]`).focus({preventScroll:true})}
+else if(d.yr){ysel=+d.yr;yread()}else if(d.gs){gsel=d.gs;gall=false;glist();$(`[data-gs="${gsel}"]`).focus({preventScroll:true})}
 else if(d.ms){msel=d.ms;openq();$(`[data-ms="${msel}"]`).focus({preventScroll:true})}
 else if(d.fd){fsel=d.fd;closer();$(`[data-fd="${fsel}"]`).focus({preventScroll:true})}
 else if(d.jump)document.getElementById(d.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
@@ -847,7 +986,7 @@ else if(d.show){[cr,cc,cell]=d.show.split(',');cross();$('#links').querySelector
 else if(d.mode){mode=d.mode;pos={};sel=mode=='budget'?'hub':'';focus='hub';flow();strip();$(`[data-mode="${mode}"]`).focus()}
 else if(d.side){side=+d.side;pos={};flow();$(`[data-side="${side}"]`).focus()}else if(d.up){focus=idx[focus].p.id;sel=focus;flow(1)}
 else if(d.all){open=new Set(d.all=='1'?Object.values(idx).filter(n=>n.kids).map(n=>n.id):[]);flow(1)}
-else if(d.more){if(d.more=='fall'){fall=true;flist()}else{all=true;$('#plist')?plist():route(1)}}
+else if(d.more){if(d.more=='fall'){fall=true;flist()}else if(d.more=='gall'){gall=true;glist()}else{all=true;$('#plist')?plist():route(1)}}
 else if(d.pick){pick=d.pick;const y=scrollY;route(1);scrollTo(0,y);$(`[data-pick="${pick}"]`).focus({preventScroll:true})}
 else if(b.id=='ask')ask(RP);else if(d.ask)ask(d.ask);else if(d.q)ask(dlg.dataset.ctx,+d.q);else if(b.id=='x'||dlg.open&&b.hash)dlg.close();
 else if(d.req||d.reqf||d.reqm){const p=D[d.req],o=d.reqm?'#cpm':'#cp',t=`To the City Clerk, City of Pacifica:\n\nUnder the California Public Records Act (Government Code section 7920.000 and following), I request these records ${p?`for "${p.w}" (${p.cn}, council meeting of ${day(p.d)})`:d.reqm?'about payments and prices':'about grants, loans and claims'}:\n\n${(d.reqm?msof(msel).map(f=>`- ${f.rq||f.h+'. '+f.q}`):[...b.closest('.gap').querySelectorAll('li')].map(x=>'- '+x.textContent)).join('\n')}\n\nElectronic copies are fine. If any part is withheld, please cite the exemption.\n\nThank you,\n`;
