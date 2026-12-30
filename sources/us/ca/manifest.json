@@ -1,0 +1,104 @@
+{
+"place": {
+"name": "California",
+"level": "state",
+"path": "us/ca",
+"within": "us"
+},
+"files": [
+{
+"title": "Coastal Conservancy staff recommendation, Pacifica Pier repairs, May 5, 2022",
+"folder": "coastal-conservancy",
+"file": "us/ca/coastal-conservancy/pacifica-pier-2022_2026-12-29.pdf",
+"source": "https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2022/2205/20220505Board03J_Pacifica_Pier.pdf",
+"copied": "2026-12-29",
+"bytes": 185056,
+"source_bytes": 197288,
+"sha256": "e414947eab68e9ad644d62983887391956f5c13617fbaa4f220817f0db63cfab",
+"source_sha256": "44556d7d07c3e50c7191c64d5e72c1526c03fee7f6382813a6e0c99e52e5b693"
+},
+{
+"title": "State water board notice, Proposition 4 stormwater grants, July 2026",
+"folder": "water-board",
+"file": "us/ca/water-board/proposition-4-notice_2026-12-29.pdf",
+"source": "https://waterboards.ca.gov/board_info/calendar/docs/2026/jul/revnotice-prop4swgp.pdf",
+"copied": "2026-12-29",
+"bytes": 414627,
+"source_bytes": 497561,
+"sha256": "8cee5071b0342adcdbee7a3fe3c48b0d872e0f72b8b29dd4fa59c9794166a2a3",
+"source_sha256": "fa21c62b392b9db4c65dfd18dd642044402bf59634b44cebebdb780ae484997d"
+},
+{
+"title": "State Controller: Pacifica public safety capital spending, 2024-25",
+"folder": "state-controller",
+"file": "us/ca/state-controller/pacifica-public-safety-2025_2026-12-29.html",
+"source": "https://bythenumbers.sco.ca.gov/resource/ju3w-4gxp.json?row_number=202511791007",
+"copied": "2026-12-29",
+"bytes": 1724,
+"source_bytes": 386,
+"sha256": "0fd33b54fc6a33de1ae20b06ac72081bf80059018b03d7be2fe046352c36cd60",
+"source_sha256": "bc5360576464eb4b07bf3d5ce8924280691b9148dbad1d825b5b88c3f37bf5d2",
+"note": "Text only."
+},
+{
+"title": "California State Parks: Land and Water Conservation Fund",
+"folder": "state-parks",
+"file": "us/ca/state-parks/land-and-water-fund_2026-12-29.html",
+"source": "https://www.parks.ca.gov/?page_id=21360",
+"copied": "2026-12-29",
+"bytes": 14685,
+"source_bytes": 73921,
+"sha256": "7ebdcdf0f448b4f5c085447276307d4a87ebe327eb385a0b4429461a8e8c5424",
+"source_sha256": "7d4840c3da1759728018a693a1afcd143281fb2ef05a69fa96ae4cda6723a40c",
+"note": "Text only."
+},
+{
+"title": "Legislative Analyst's Office: Proposition 4 spending plan, 2026-27",
+"folder": "legislative-analyst",
+"file": "us/ca/legislative-analyst/report-5115_2026-12-29.html",
+"source": "https://lao.ca.gov/Publications/Report/5115",
+"copied": "2026-12-29",
+"bytes": 74066,
+"source_bytes": 199515,
+"sha256": "1684550d08cebb4499f0843a480a9ecdbe41b18bfefa885072c454c8866ed4bd",
+"source_sha256": "7e60bd2b0ce06e457d089ba9853d78635de4dd01f382c263d010dccd51c3e1b9",
+"note": "Text only."
+},
+{
+"title": "Cal OES: hazard mitigation grant opportunities",
+"folder": "emergency-services",
+"file": "us/ca/emergency-services/hazard-mitigation-grants_2026-12-29.html",
+"source": "https://www.caloes.ca.gov/office-of-the-director/operations/recovery-directorate/hazard-mitigation/hm-grant-opportunities/",
+"copied": "2026-12-29",
+"bytes": 13840,
+"source_bytes": 214794,
+"sha256": "15e1d96db29c451b8a4a31729a70496513fe48246f719e6f525d2c5e8a1e8154",
+"source_sha256": "6c4d0dc794c95db2fed358fc0294e043c310747553384655f01369f264a2ec2c",
+"note": "Text only."
+},
+{
+"title": "Caltrans: Active Transportation Program, cycle 8",
+"folder": "transportation",
+"file": "us/ca/transportation/active-transportation-cycle-8_2026-12-29.html",
+"source": "https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/active-transportation-program/cycle8",
+"copied": "2026-12-29",
+"bytes": 6833,
+"source_bytes": 41564,
+"sha256": "be61574f2573e46f0bbe0e3adfc1916be813de174b3c3dcb36a4de18a4ea34f1",
+"source_sha256": "cdbc92ef9a1185173d78178cbe5e0cf82f439afbb74daf2577a773e9f375ae61",
+"note": "Text only."
+},
+{
+"title": "Caltrans: Bridge Investment Program",
+"folder": "transportation",
+"file": "us/ca/transportation/bridge-investment-program_2026-12-29.html",
+"source": "https://dot.ca.gov/programs/local-assistance/fed-and-state-programs/bridge-investment-program",
+"copied": "2026-12-29",
+"bytes": 5947,
+"source_bytes": 36012,
+"sha256": "b3b8f6c8f6194aa05073ab71f91075993d3e830111da4931331062e37ae809f3",
+"source_sha256": "7751643cd20a832fed62d144a72bae947c8fcc0d02d2cfcfed50e6a0c63d3a85",
+"note": "Text only."
+}
+]
+}

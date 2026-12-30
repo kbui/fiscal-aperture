@@ -1,0 +1,39 @@
+{
+"place": {
+"name": "United States",
+"level": "country",
+"path": "us",
+"within": null
+},
+"files": [
+{
+"title": "Congressional Record, December 19, 2018",
+"folder": "congressional-record",
+"file": "us/congressional-record/2018-12-19_2026-12-29.pdf",
+"source": "https://www.govinfo.gov/content/pkg/CREC-2018-12-19/pdf/CREC-2018-12-19-pt1-PgE1685.pdf",
+"copied": "2026-12-29",
+"bytes": 236320,
+"source_bytes": 269858,
+"sha256": "db63aaa38c8f91b32b0cc62233ef39ab51a2537ad8aa2f9656b12fa56470a737",
+"source_sha256": "a4e3a17c2103b4790e7e17ea09d336f49d360e996cb2aa4cb1627d48340b3f00"
+},
+{
+"title": "Congressional Record, January 4, 2017",
+"folder": "congressional-record",
+"file": "us/congressional-record/2017-01-04_2026-12-29.pdf",
+"source": "https://www.congress.gov/115/crec/2017/01/04/CREC-2017-01-04-pt1-PgE15-6.pdf",
+"copied": "2026-12-29",
+"bytes": 257963,
+"source_bytes": 318493,
+"sha256": "bd543cfde392315a2a969e4203726d108a12dae944207bcdb931926110f51e45",
+"source_sha256": "8f5bdfa5ab16ccc2b884d4e31c0b335059638380243bb4e596b5d4c0ca005c9c"
+},
+{
+"title": "ICF: federal resilience grants restart",
+"url": "https://web.archive.org/web/20260819002515/https://www.icf.com/insights/disaster-management/fema-bric-restart-nofo",
+"source": "https://www.icf.com/insights/disaster-management/fema-bric-restart-nofo",
+"copied": "2026-08-19",
+"note": "The Internet Archive's copy, not ours."
+}
+]
+}

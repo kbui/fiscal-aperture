@@ -1,0 +1,82 @@
+{
+"place": {
+"name": "San Mateo County",
+"level": "county",
+"path": "us/ca/san-mateo-county",
+"within": "us/ca"
+},
+"files": [
+{
+"title": "San Mateo Resource Conservation District minutes, April 15, 2021",
+"folder": "resource-conservation-district",
+"file": "us/ca/san-mateo-county/resource-conservation-district/minutes-2021-04-15_2026-12-29.pdf",
+"source": "https://www.sanmateorcd.org/wp-content/uploads/2021/05/4-15-2021-Minutes-DRAFT.pdf",
+"copied": "2026-12-29",
+"bytes": 2368111,
+"source_bytes": 9986982,
+"sha256": "95e8cdc2bac4fb453e10e9a95ab3e4f225164f5024a4ab74ee98823007381285",
+"source_sha256": "60b482f7670ee353eda0c61c952ed56f9a90d24ba8994a3f655e9f66e9f90dca"
+},
+{
+"title": "San Mateo Resource Conservation District minutes, October 22, 2024",
+"folder": "resource-conservation-district",
+"file": "us/ca/san-mateo-county/resource-conservation-district/minutes-2024-10-22_2026-12-29.pdf",
+"source": "https://www.sanmateorcd.org/wp-content/uploads/2025/02/Minutes-10-22-2024.pdf",
+"copied": "2026-12-29",
+"bytes": 611422,
+"source_bytes": 681150,
+"sha256": "cf07bb8c12c7e3d84089bb746a498d97b3adb280c2887db837a31f12e6844fa6",
+"source_sha256": "f7803beddfd5605a1561582c04e91e1f0ebac1c922057cb37ad0a91dd25dfa74"
+},
+{
+"title": "San Mateo County: cities in the county",
+"folder": "county",
+"file": "us/ca/san-mateo-county/county/cities-in-the-county_2026-12-29.html",
+"source": "https://www.smcgov.org/lafco/cities-san-mateo-county",
+"copied": "2026-12-29",
+"bytes": 2013,
+"source_bytes": 71974,
+"sha256": "1a6fe498a7933271b88b257ebbb9d526af8b0957281f40bcb327f57abc2286f5",
+"source_sha256": "cb474dbd1b295bb9e027a28ef4d69724467519c28ad7c056abb3c60f195af934",
+"note": "Text only."
+},
+{
+"title": "San Mateo County news: vehicle license fee fix",
+"folder": "county",
+"file": "us/ca/san-mateo-county/county/vehicle-license-fee-news_2026-12-29.html",
+"source": "https://www.smcgov.org/ceo/news/state-commits-crafting-fix-broken-vlf-process-san-mateo-county-leaders-say-work-isnt-done",
+"copied": "2026-12-29",
+"bytes": 8617,
+"source_bytes": 81242,
+"sha256": "a66f2280cb4116d8a040b2d6dbc7fe92eb13bbe1e6ae63e7e03805818a60667f",
+"source_sha256": "347fe6ce520be5f69f76100410bf1719915a48abb823246a709b5b03ec83c652",
+"note": "Text only."
+},
+{
+"title": "San Mateo County: school offices",
+"folder": "elections",
+"file": "us/ca/san-mateo-county/elections/school-offices_2026-12-29.html",
+"source": "https://smcacre.gov/elections/school-offices",
+"copied": "2026-12-29",
+"bytes": 18809,
+"source_bytes": 135518,
+"sha256": "afafc853ac80018ebc1f1dafd90f0500dd994463a210db25763f7d0aa7b6a89e",
+"source_sha256": "a700b34906d68e16d022f62d403e0954445bdf56ae097493d60933936cc1d137",
+"note": "Text only."
+},
+{
+"title": "The Almanac: vehicle license fee cuts, August 2026",
+"url": "https://web.archive.org/web/20260908114437/https://www.almanacnews.com/san-mateo-county/2026/08/13/theft-by-the-state-san-mateo-county-leaders-warn-of-cuts-without-funding-fix/",
+"source": "https://www.almanacnews.com/san-mateo-county/2026/08/13/theft-by-the-state-san-mateo-county-leaders-warn-of-cuts-without-funding-fix/",
+"copied": "2026-09-08",
+"note": "The Internet Archive's copy, not ours."
+},
+{
+"title": "San Mateo County Women Lead: 2020 highlights",
+"url": "https://web.archive.org/web/20260618105115/https://smcwomenlead.org/highlights-2020/",
+"source": "https://smcwomenlead.org/highlights-2020/",
+"copied": "2026-06-18",
+"note": "The Internet Archive's copy, not ours."
+}
+]
+}
